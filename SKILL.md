@@ -269,3 +269,12 @@ ls -1 "$PWD"/slide-*.jpg
 ## Dependencies
 
 `pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)
+
+If LibreOffice or `pdftoppm` is unavailable, Visual QA cannot run: say so in the delivery report. A deck is never "done" on Content/File QA alone.
+
+## House adaptation — how lugas works
+
+- The QA section of this skill **is** the house standard — Content, File, and Visual QA are hard gates, not optional polish, even for "quick" decks. A deck with overflowing or cut-off slide text is a failed build: fix and re-render.
+- Deliver the finished `.pptx` **by path in the same message** as the report; report briefly in casual Indonesian (slide count, QA results, anything fixed during QA).
+- Numbers, names, and claims in slide content come from lugas's material or sources he pointed to; invented figures for a mock deck are labelled placeholder in the delivery note.
+- One deck to completion — all slides QA'd — before starting another deck or design task.
